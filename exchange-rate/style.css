@@ -1,0 +1,155 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --primary-color: #33cccc; /*Global Variable*/
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #f4f4f4;
+  font-family: "Inter", sans-serif;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100vw;
+}
+
+.container {
+  width: 70vw;
+}
+
+#mainTitle {
+  color: var(--primary-color);
+}
+
+#desc {
+  text-align: center;
+  font-size: x-large;
+}
+
+.btn {
+  color: #fff;
+  background: var(--primary-color);
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 22px;
+  padding: 5px 12px;
+  width: 20%;
+}
+
+.money-img {
+  width: 25%;
+}
+
+.currency {
+  padding: 40px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.currency select {
+  appearance: none; /* Removes default arrow in most browsers */
+  -webkit-appearance: none; /* Safari */
+  -moz-appearance: none; /* Firefox */
+
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px 40px 10px 15px;
+  font-size: 16px;
+  color: #333;
+
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%20000002%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px;
+
+  cursor: pointer;
+  width: 20%;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.currency input {
+  border: 5px;
+  border-radius: 8px;
+  font-size: 30px;
+  text-align: right;
+  padding-right: 20px;
+  margin: 0 5px;
+  -moz-appearance: textfield;
+  width: 80%;
+}
+
+.swap-rate-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#rate {
+  color: var(--primary-color);
+  padding: 0 10px;
+  font-size: 3vw;
+}
+
+select:focus,
+input:focus,
+button:focus {
+  outline: 0;
+} /*pseudo-code*/
+
+#amount-two {
+  pointer-events: none; /* Prevent typing/clicks */
+  background-color: #eee;
+  color: #999;
+  border: 1px solid #ccc;
+  user-select: none;
+}
+
+/* Shared styles for small/medium screens and landscape mode with limited height */
+@media (max-width: 1000px), (orientation: landscape) and (max-height: 600px) {
+  #mainTitle {
+    font-size: large;
+    margin-bottom: 5px;
+  }
+
+  #desc {
+    display: none;
+  }
+
+  .money-img {
+    width: 20%;
+  }
+
+  .container {
+    width: 90vw;
+  }
+
+  .currency select,
+  .btn {
+    width: 30%;
+  }
+
+  body {
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Specific tweak for smallest screens */
+  #rate {
+    font-size: 5vw;
+  }
+}
